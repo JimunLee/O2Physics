@@ -310,7 +310,6 @@ struct kstarInJets {
       histos.add("QA_RawpT_mcpPt", "#it{p}_{T,jet, part}", kTH1F, {axisPt});
       histos.add("QA_RawpT_mcpEta", "#eta_{jet part}", kTH1F, {{100, -1.0, 1.0}});
       histos.add("QA_RawpT_mcpPhi", "#phi_{jet part}", kTH1F, {{80, -1.0, 7.}});
-      
     }
 
     // Jet
@@ -525,7 +524,7 @@ struct kstarInJets {
     if (cfgEventCutQA && QA) {
       histos.fill(HIST("hEvent_Cut"), 8);
     }
-    if (!event.selection_bit(aod::evsel::kIsTriggerTVX)){
+    if (!event.selection_bit(aod::evsel::kIsTriggerTVX)) {
       return {false, 9};
     }
 
@@ -649,8 +648,8 @@ struct kstarInJets {
     if (cfgTrackCirclePIDCut) {
       tpcpid = std::abs(candidate.tpcNSigmaKa());
 
-      if (tpcpid >= cfgTrackTPCPIDnSig){
-	return false;
+      if (tpcpid >= cfgTrackTPCPIDnSig) {
+        return false;
       }
       tofpid = 0;
 
@@ -659,7 +658,7 @@ struct kstarInJets {
       } else {
         if (cfgTrackTOFHard) {
           return false;
-	  // tofpid = 999;
+          // tofpid = 999;
         }
       }
       if (tpcpid * tpcpid + tofpid * tofpid < cfgTrackCircleValue) {
@@ -710,12 +709,11 @@ struct kstarInJets {
     if (cfgTrackCirclePIDCut) {
       tpcpid = std::abs(candidate.tpcNSigmaPi());
 
-      if (tpcpid >= cfgTrackTPCPIDnSig){
-	return false;
+      if (tpcpid >= cfgTrackTPCPIDnSig) {
+        return false;
       }
       tofpid = 0;
-      
-      
+
       // if (std::abs(candidate.tpcNSigmaPi()) < cfgTrackTPCPIDnSig) {
       //   tpcpid = std::abs(candidate.tpcNSigmaPi());
       // }
@@ -726,7 +724,7 @@ struct kstarInJets {
       } else {
         if (cfgTrackTOFHard) {
           return false;
-	  // tofpid = 999;
+          // tofpid = 999;
         }
       }
       if (tpcpid * tpcpid + tofpid * tofpid < cfgTrackCircleValue) {
@@ -1868,7 +1866,6 @@ struct kstarInJets {
       histos.fill(HIST("QA_RawpT_mcpEta"), mcpjet.eta());
       histos.fill(HIST("QA_RawpT_mcpPhi"), mcpjet.phi());
     }
-
 
     for (const auto& mcParticle : mcParticles) {
       if (!KPidaughters(mcParticle)) {
